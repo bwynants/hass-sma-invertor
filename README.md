@@ -22,7 +22,16 @@ so a double press is free, but do not drive those buttons from an automation.
 - An SMA inverter reachable over **Modbus TCP** (enable *Modbus TCP server* in the
   inverter's web UI, default port 502)
 
-### HACS (recommended)
+<!-- ha-marketplace:exclude-start -->
+[![Open your Home Assistant instance and show this repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=bwynants&repository=hass-sma-invertor&category=integration)
+
+### Marketplace (Home Assistant 2026.11 or newer, recommended)
+
+1. Click the badge above, or open **Settings → Marketplace → Add from link** (top right; the Marketplace needs a GitHub account connected for custom repositories).
+2. Add `https://github.com/bwynants/hass-sma-invertor` with type **Integration**.
+3. Install **SMA Inverter (Modbus)** and restart Home Assistant.
+
+### HACS (Home Assistant 2026.10 or older)
 
 1. In HACS, open the overflow menu → **Custom repositories**.
 2. Add `https://github.com/bwynants/hass-sma-invertor` with type **Integration**.
@@ -59,6 +68,7 @@ so a double press is free, but do not drive those buttons from an automation.
                └── exceptions.py
    ```
 2. Restart Home Assistant.
+<!-- ha-marketplace:exclude-end -->
 
 ### Setup
 
