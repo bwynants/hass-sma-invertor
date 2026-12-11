@@ -168,12 +168,6 @@ class SmaModbusDevice:
 
         Raises :class:`SmaFlashProtectionError` if the inverter is already in
         this mode.
-
-        A MODE CHANGE IS NOT ALWAYS EFFECTIVE IMMEDIATELY. The write lands, but
-        the inverter may not apply it until it is restarted - and in that
-        half-applied state it clamps to 20% of WMax and ignores every setpoint
-        write, whichever register they go to. If nothing happens after a mode
-        change, restart the inverter before looking any further.
         """
         target = OperatingMode.from_raw(int(mode))
         self._refuse_noop("operating mode", target, current)

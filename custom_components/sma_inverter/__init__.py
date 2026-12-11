@@ -34,6 +34,7 @@ from .const import (
     DEFAULT_UNIT_ID_ALT,
 )
 from .coordinator import SmaCoordinator
+from .repairs import async_delete_issues, async_update_issues
 from .sma_modbus import SmaModbusDevice
 
 _LOGGER = logging.getLogger(__name__)
@@ -113,6 +114,14 @@ async def async_setup_entry(hass: HomeAssistant, entry: SmaConfigEntry) -> bool:
 
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
 
+    # Repairs follow the coordinator: re-evaluated on every poll and on every
+    # change of intent (a slider move changes whether a limit is wanted), and
+    # once now so a condition that already holds is raised at setup.
+    entry.async_on_unload(
+        coordinator.async_add_listener(lambda: async_update_issues(hass, coordinator))
+    )
+    async_update_issues(hass, coordinator)
+
     # Feed the watchdog (only acts while armed, curtailing, and in mode 1079).
     coordinator.start_heartbeat()
 
@@ -129,3 +138,8 @@ async def async_unload_entry(hass: HomeAssistant, entry: SmaConfigEntry) -> bool
     """Tear down."""
     entry.runtime_data.stop_heartbeat()
     return await hass.config_entries.async_unload_platforms(entry, PLATFORMS)
+
+
+async def async_remove_entry(hass: HomeAssistant, entry: SmaConfigEntry) -> None:
+    """Drop the entry's repairs along with it."""
+    async_delete_issues(hass, entry)

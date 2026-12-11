@@ -218,17 +218,15 @@ class SmaSettings(Component):
     )
 
     # 40016 "Normalized active power limitation by PV system control", S16 FIX0,
-    # WRITE-ONLY, unit 3. Whole percent of WMax. Only effective once mode 1079
-    # has been set AND the inverter restarted; without that restart the write is
-    # accepted and silently ignored.
+    # WRITE-ONLY, unit 3. Whole percent of WMax. Only effective in mode 1079;
+    # in any other mode the write is accepted and silently ignored.
     #
     # THERE IS NO READBACK OF THIS REGISTER. 41255 mirrored it and was read for
     # exactly that reason, but it has been removed on request. What remains is
     # 35547 (limit_source), which reports WHETHER our setpoint is the binding
     # limit without reporting its VALUE. So a write that is accepted and then
     # ignored is no longer directly detectable; if a limit stops taking effect,
-    # check 35547 and the mode, and remember that mode 1079 needs an inverter
-    # restart before 40016 does anything at all.
+    # check 35547 and the mode.
     power_limit_pct = integer(40016, signed=True, writable=validate_power_limit_pct)
     # --- flash configuration below: one write per actual change, never cyclic --
     operating_mode = uint32(40210, writable=validate_operating_mode)

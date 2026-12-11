@@ -154,6 +154,16 @@ class SmaCoordinator(DataUpdateCoordinator[SmaData]):
         except SmaModbusError as err:
             raise UpdateFailed(str(err)) from err
         self._last_success = dt_util.utcnow()
+        # Entering 1079 - from the repair, the button or the inverter's own UI
+        # - makes a limit that the mode gate has been dropping effective, so
+        # put it on the inverter now rather than at the next slider move.
+        previous = self.data
+        if (
+            previous is not None
+            and not previous.mode_supports_writes
+            and data.mode_supports_writes
+        ):
+            self._reassert_pending = True
         if self._reassert_pending:
             self._reassert_pending = False
             # Not eager: let the coordinator publish this poll first, so
@@ -192,14 +202,14 @@ class SmaCoordinator(DataUpdateCoordinator[SmaData]):
         self._reassert_pending = True
 
     async def async_reassert_policy(self) -> None:
-        """Re-assert the limit after a reconnect, if Home Assistant wants one.
+        """Re-assert the limit after a reconnect or on entering mode 1079.
 
         Nothing to hold when the slider is at PMAX; otherwise the write goes
         through the usual mode gate, so an inverter not in 1079 is left alone.
         """
         if not self.curtailing:
             return
-        _LOGGER.info("SMA: the link is back - re-asserting the power limit")
+        _LOGGER.info("SMA: re-asserting the power limit")
         await self.async_write_setpoint()
 
     # -- the setpoint -------------------------------------------------------

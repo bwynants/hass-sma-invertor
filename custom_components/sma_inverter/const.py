@@ -29,16 +29,19 @@ CONF_FALLBACK_TIMEOUT = "fallback_timeout_seconds"
 
 # PMAX is the single place the device maximum lives: it is the denominator of
 # every watt-to-percent conversion, so getting it wrong scales every limit the
-# integration writes. Register 41203 reads it back from the inverter as a check
-# (see the "nominal PV power" diagnostic sensor).
+# integration writes. WMax (30233) reads the inverter's own value back as a
+# check; 41203 ("nominal PV power") reads 0 on this inverter and cannot be used.
 DEFAULT_PMAX = 5000.0
+# How far PMAX may differ from WMax, as a fraction of WMax, before the
+# pmax_mismatch repair is raised.
+PMAX_MISMATCH_TOLERANCE = 0.02
 # 600 s is the factory default of register 41525.
 DEFAULT_FALLBACK_TIMEOUT = 600
 
 # -- polling ---------------------------------------------------------------
 # SS7.2 (p.68): "the time period between data transfers must be at least ten
 # seconds. No more than five parameters and measured values should be
-# transmitted per inverter." A poll here is 13 block reads rather than 21
+# transmitted per inverter." A poll here is 12 block reads rather than 21
 # independently-timed sensor reads, so the aggregate load is far below what the
 # YAML setup this replaces was producing - but the interval still stays well
 # clear of the floor rather than sitting on it.

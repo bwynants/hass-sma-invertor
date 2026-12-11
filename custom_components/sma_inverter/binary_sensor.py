@@ -11,9 +11,7 @@ live in this file - "we asked for a limit and the inverter allows more", and
 "something is limiting while we ask for nothing". Both were driven by the 41255
 setpoint readback, and register, sensor and detectors have all been removed on
 request. The consequence is worth stating plainly: a setpoint write that the
-inverter accepts and then silently ignores - the classic symptom of mode 1079
-having been set without the required inverter restart - now raises no alarm of
-any kind. `sensor.*_limit_source` (35547) still names whatever is imposing the
+inverter accepts and then silently ignores now raises no alarm of any kind. `sensor.*_limit_source` (35547) still names whatever is imposing the
 binding limit, and is the closest remaining signal; it is a sensor to be read,
 not an alarm that fires.
 """

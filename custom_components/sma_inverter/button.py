@@ -47,13 +47,7 @@ async def async_setup_entry(
 
 
 class SmaWriteOperatingModeButton(SmaEntity, ButtonEntity):
-    """Write the selected operating mode to register 40210 (FLASH).
-
-    A mode change is not always effective immediately: the write lands, but the
-    inverter may not apply it until restarted, and in that half-applied state it
-    clamps to 20% of WMax and ignores every setpoint write. If nothing happens
-    after pressing this, restart the inverter before looking further.
-    """
+    """Write the selected operating mode to register 40210 (FLASH)."""
 
     _attr_translation_key = "write_operating_mode"
     _attr_entity_category = EntityCategory.CONFIG

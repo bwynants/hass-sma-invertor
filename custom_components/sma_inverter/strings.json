@@ -203,5 +203,37 @@
         "name": "Refresh diagnostics"
       }
     }
+  },
+  "issues": {
+    "mode_not_writable": {
+      "title": "{title}: the inverter cannot apply the power limit",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Switch the inverter to operating mode 1079",
+            "description": "A power limit is set, but the inverter is in operating mode {mode}. Only mode 1079 (external setpoint) accepts the limit, so nothing is being written and the inverter is not limited.\n\nSubmitting writes 1079 to register 40210 once. This register is stored in the inverter's flash memory, so the change is permanent until you change it again. The current limit is applied as soon as the inverter reports the new mode."
+          }
+        },
+        "abort": {
+          "not_loaded": "The SMA integration is not loaded. Wait for it to connect and try again.",
+          "write_failed": "The inverter did not switch to mode 1079. Check the log for the Modbus error, or set the mode in the inverter's own interface."
+        }
+      }
+    },
+    "pmax_mismatch": {
+      "title": "{title}: maximum power does not match the inverter",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Use the inverter's maximum power",
+            "description": "The maximum power is set to {pmax} W, but the inverter reports a WMax of {wmax} W. Every limit is calculated as a percentage of the maximum power, so every limit written is currently off by the same ratio.\n\nSubmitting sets the maximum power to {wmax} W and reloads the integration."
+          }
+        },
+        "abort": {
+          "not_loaded": "The SMA integration is not loaded. Wait for it to connect and try again.",
+          "wmax_unknown": "The inverter's WMax has not been read yet. Press 'Refresh diagnostics' and try again."
+        }
+      }
+    }
   }
 }
