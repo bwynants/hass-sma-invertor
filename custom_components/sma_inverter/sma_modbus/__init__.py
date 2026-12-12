@@ -34,7 +34,7 @@ from .validators import (
     POWER_LIMIT_MIN_PCT,
 )
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 __all__ = [
     "FALLBACK_TIMEOUT_MAX_S",

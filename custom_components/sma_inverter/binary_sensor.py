@@ -35,6 +35,7 @@ from homeassistant.util import dt as dt_util
 from . import SmaConfigEntry
 from .const import PROBLEM_DELAY_ON
 from .coordinator import SmaCoordinator
+from .sma_modbus import OperatingMode
 from .entity import SmaEntity
 
 
@@ -74,6 +75,22 @@ PROBLEMS: tuple[SmaProblemDescription, ...] = (
         # a race between a write and a readback.
         delay_on=timedelta(0),
         is_on_fn=lambda c: c.data is not None and not c.data.fallback_mode.is_armed,
+    ),
+    # A limit is wanted, but the operating mode is not 1079, so every setpoint
+    # write is dropped and the inverter is not curtailed. The same condition
+    # as the mode_not_writable repair; this entity exists so an alert or an
+    # automation can watch it (a repair is not an entity). Not diagnostic: it
+    # means the limit the user asked for is not in force. The default delay
+    # rides out a mode change that is still settling after a select write.
+    SmaProblemDescription(
+        key="limit_blocked",
+        translation_key="limit_blocked",
+        device_class=BinarySensorDeviceClass.PROBLEM,
+        is_on_fn=lambda c: c.limit_blocked,
+        available_fn=lambda c: (
+            c.data is not None
+            and c.data.operating_mode is not OperatingMode.UNREADABLE
+        ),
     ),
 )
 

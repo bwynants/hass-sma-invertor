@@ -234,6 +234,27 @@ class SmaCoordinator(DataUpdateCoordinator[SmaData]):
         """
         return self.requested_watt < self.pmax
 
+    @property
+    def limit_blocked(self) -> bool:
+        """Whether a limit is wanted but the operating mode refuses it.
+
+        The mode gate then drops every setpoint write, so the inverter keeps
+        producing at whatever it was allowed before. An UNREADABLE mode is not
+        this problem: that is "cannot see", which readback_unusable reports.
+        Shared by the mode_not_writable repair and the limit-blocked binary
+        sensor, so the two always agree.
+        """
+        mode = (
+            self.data.operating_mode
+            if self.data is not None
+            else OperatingMode.UNREADABLE
+        )
+        return (
+            self.curtailing
+            and mode is not OperatingMode.UNREADABLE
+            and not mode.is_writable
+        )
+
     @callback
     def schedule_setpoint_write(self) -> None:
         """Debounce writes triggered by slider changes."""

@@ -164,6 +164,9 @@
       },
       "modbus_down": {
         "name": "Modbus link down"
+      },
+      "limit_blocked": {
+        "name": "Power limit not applied"
       }
     },
     "number": {

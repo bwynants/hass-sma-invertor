@@ -2,7 +2,7 @@
 
 ## In short
 
-- **Problem sensors** report conditions that come and go: a blind readback, an unarmed fallback, a link that is down. See [Entities](entities.md#problem-sensors).
+- **Problem sensors** report conditions that come and go: a blind readback, an unarmed fallback, a link that is down. `Power limit not applied` mirrors the *mode not writable* repair, because a repair is not an entity and an `alert` cannot watch it. See [Entities](entities.md#problem-sensors).
 - **Repairs** (Settings → System → Repairs) report the two persistent conditions you have to act on: an operating mode that cannot apply the limit, and a PMAX that does not match the inverter. Both offer a fix.
 - **Repairs clear by themselves** once the condition is gone, whoever fixed it.
 - **The debug log** shows every read and write when the rest is not enough.

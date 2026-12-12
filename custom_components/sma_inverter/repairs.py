@@ -49,16 +49,11 @@ def async_update_issues(hass: HomeAssistant, coordinator: SmaCoordinator) -> Non
 
     # -- mode_not_writable ---------------------------------------------------
     # Only while a limit is actually wanted: mode 303 is a legitimate choice
-    # (the target-mode select offers it) when nothing is being curtailed. An
-    # UNREADABLE mode is not this problem either - that is "cannot see", which
-    # the readback_unusable sensor reports.
-    mode = data.operating_mode if data is not None else OperatingMode.UNREADABLE
+    # (the target-mode select offers it) when nothing is being curtailed. See
+    # SmaCoordinator.limit_blocked, which the binary sensor shares.
     issue_id = _issue_id(entry, ISSUE_MODE_NOT_WRITABLE)
-    if (
-        coordinator.curtailing
-        and mode is not OperatingMode.UNREADABLE
-        and not mode.is_writable
-    ):
+    if coordinator.limit_blocked:
+        mode = data.operating_mode
         ir.async_create_issue(
             hass,
             DOMAIN,

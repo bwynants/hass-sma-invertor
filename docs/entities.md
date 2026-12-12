@@ -4,7 +4,7 @@
 
 - **One device, `SMA`,** holds every entity, so entity ids start with `sma_`.
 - **Control:** the power limit in watts, the heartbeat switch, two target selects and three buttons.
-- **Problems:** three binary sensors that say when the readback is blind, when the fallback is not armed and when the link is down.
+- **Problems:** four binary sensors that say when the readback is blind, when the fallback is not armed, when the link is down and when a wanted limit is not applied.
 - **Measurements:** production and grid sensors, polled every 30 seconds.
 - **Diagnostics:** condition, derating, WMax and a few more, read at setup and by the *Refresh diagnostics* button.
 - **A sensor that cannot be read shows "unknown"**, never a made-up 0.
@@ -30,6 +30,7 @@ The number, switch and selects keep their value across restarts.
 | `binary_sensor.sma_readback_unusable` | 40210 has answered with an unreadable value for 5 minutes. Every check that depends on the mode is blind, including the refusal to write outside 1079. |
 | `binary_sensor.sma_no_safe_fallback` | 41193 is 2506, so a written limit stays after Home Assistant stops. |
 | `binary_sensor.sma_modbus_link_down` | Polling has failed for 2 minutes. Stays available when everything else goes away. |
+| `binary_sensor.sma_power_limit_not_applied` | A limit is wanted (slider below PMAX), but the inverter has been in a mode other than 1079 for 5 minutes, so every setpoint write is dropped and nothing is curtailed. The same condition as the *mode not writable* repair; this sensor exists so an `alert` or automation can watch it. Unavailable while the mode is unreadable. Not a diagnostic entity. |
 
 A detector that cannot see shows **unavailable**, not off.
 
