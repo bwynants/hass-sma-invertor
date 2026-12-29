@@ -25,19 +25,25 @@ from homeassistant.exceptions import (
     ConfigEntryNotReady,
     HomeAssistantError,
 )
+from homeassistant.helpers import config_validation as cv
+from homeassistant.helpers.typing import ConfigType
 
+from .card import async_setup_card
 from .connection import build_modbus_params
 from .const import (
     CONF_UNIT_ID,
     CONF_UNIT_ID_ALT,
     DEFAULT_UNIT_ID,
     DEFAULT_UNIT_ID_ALT,
+    DOMAIN,
 )
 from .coordinator import SmaCoordinator
 from .repairs import async_delete_issues, async_update_issues
 from .sma_modbus import SmaModbusDevice
 
 _LOGGER = logging.getLogger(__name__)
+
+CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
 
 PLATFORMS: list[Platform] = [
     Platform.BINARY_SENSOR,
@@ -49,6 +55,12 @@ PLATFORMS: list[Platform] = [
 ]
 
 type SmaConfigEntry = ConfigEntry[SmaCoordinator]
+
+
+async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
+    """Load the dashboard card; config entries are set up separately."""
+    await async_setup_card(hass)
+    return True
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: SmaConfigEntry) -> bool:

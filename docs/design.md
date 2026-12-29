@@ -20,6 +20,7 @@ sma_modbus/          the device library — no Home Assistant import anywhere
   validators.py      write-value validation, on engineering units
 *.py                 the integration — connection, coordinator, entities
 repairs.py           the Repairs issues and their fix flows
+card.py              serves the dashboard card, www/sma-inverter-card.js
 ```
 
 The library is backend-neutral (pymodbus, tmodbus, or the in-memory mock) and holds no policy. Curtailment policy — the mode gate, the heartbeat, the watt-to-percent conversion — lives in `coordinator.py`, which is also the only place that issues writes, so nothing races.

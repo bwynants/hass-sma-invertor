@@ -64,6 +64,7 @@ After installing, go to **Settings → Devices & Services → Add Integration** 
 | [Configuration](docs/configuration.md) | The set-up fields, the two unit ids, the options, choosing PMAX |
 | [The power limit](docs/power-limit.md) | Setting a limit, operating modes, fallback and heartbeat, flash writes, reconnects |
 | [Entities](docs/entities.md) | Every entity and the register behind it |
+| [Dashboard card](docs/dashboard-card.md) | The built-in card, its options, and what is on it |
 | [Diagnostics and repairs](docs/diagnostics-and-repairs.md) | The two repairs and their fixes, debug logging |
 | [Troubleshooting](docs/troubleshooting.md) | Symptoms and what to check |
 | [Design](docs/design.md) | The device library, connection ownership, the register map, polling and timing |
